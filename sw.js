@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lerin-portfolio-v11';
+const CACHE_NAME = 'lerin-portfolio-v12';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
