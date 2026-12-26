@@ -1,1 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Practical business operations, sales administration and systems support for growing businesses.">
+  <title>Business Operations &amp; Systems Support | Lerin</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#faf9f6;--white:#fff;--ink:#191916;--muted:#70716b;
+      --line:#e7e3da;--gold:#a98748;--gold-light:#eee7d8;
+      --dark:#1b1b18;--dark-muted:#c7c6bf;--max:1160px;
+      --gutter:clamp(20px,5vw,64px);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}
+    a{color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 2 * var(--gutter)));margin-inline:auto}
+    .eyebrow{display:flex;align-items:center;gap:11px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:1px;background:currentColor;flex:0 0 auto}
+    .topbar{border-bottom:1px solid var(--line)}
+    .topbar-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:24px;font-weight:700;letter-spacing:-.09em;text-decoration:none}
+    .brand span{color:var(--gold)}
+    .top-note{color:var(--muted);font-size:11px;letter-spacing:.04em;text-align:right}
+    .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(82px,11vw,142px) 0 clamp(74px,9vw,112px)}
+    .hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(169,135,72,.16);border-radius:50%;pointer-events:none}
+    .hero:before{width:clamp(300px,48vw,610px);aspect-ratio:1;right:-18%;top:-62%}
+    .hero:after{width:clamp(220px,34vw,430px);aspect-ratio:1;right:-10%;top:-48%}
+    .hero-content{max-width:980px;margin:auto;text-align:center}
+    .hero .eyebrow{justify-content:center}
+    h1{margin:26px 0 24px;font-size:clamp(45px,7.2vw,88px);font-weight:500;line-height:.99;letter-spacing:-.085em}
+    h1 em{font-style:normal;color:var(--gold)}
+    .hero-copy{max-width:700px;margin:0 auto;color:#555650;font-size:clamp(14px,1.35vw,17px);line-height:1.9}
+    .actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-top:34px}
+    .button{display:inline-flex;min-height:52px;align-items:center;justify-content:center;gap:16px;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-size:12px;font-weight:600;transition:background .2s,border-color .2s,color .2s}
+    .button:hover{background:var(--gold);border-color:var(--gold)}
+    .button-outline{background:transparent;color:var(--ink);border-color:#d8d3c8}
+    .button-outline:hover{color:#fff}
+    .hero-note{max-width:680px;margin:58px auto 0;padding:22px 20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.8;text-align:center}
+    .hero-note strong{color:var(--ink);font-weight:600}
+    .intro{padding:30px 0 112px}
+    .intro-grid{display:grid;grid-template-columns:minmax(250px,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(44px,8vw,112px);max-width:1040px}
+    .intro-media{width:100%;display:flex;flex-direction:column;align-items:center;min-width:0}
+    .video-frame{position:relative;width:min(100%,350px);aspect-ratio:4/5;overflow:hidden;background:#ece6cf;outline:1px solid rgba(169,135,72,.35);outline-offset:8px;box-shadow:0 22px 60px rgba(30,27,20,.13)}
+    .intro-webp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;user-select:none;-webkit-user-drag:none}
+    .video-caption{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:9px;letter-spacing:.13em;text-transform:uppercase;text-align:center}
+    .intro-copy{min-width:0;max-width:560px}
+    .section-index{margin-bottom:17px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    .intro-copy h2,.section-title,.about h2,.final-cta h2{margin:0;font-size:clamp(36px,4.5vw,59px);font-weight:500;line-height:1.04;letter-spacing:-.075em}
+    .intro-copy p,.section-intro{color:var(--muted);font-size:14px;line-height:1.95}
+    .intro-copy p{margin:22px 0 0}
+    .text-link{display:inline-flex;align-items:center;gap:20px;margin-top:25px;padding-bottom:8px;border-bottom:1px solid var(--gold);font-size:12px;font-weight:600;text-decoration:none}
+    .text-link span{color:var(--gold);font-size:17px}
+    .section{padding:clamp(76px,9vw,112px) 0;border-top:1px solid var(--line)}
+    .section-head{max-width:850px;margin-bottom:46px}
+    .section-title{max-width:820px}
+    .section-intro{max-width:650px;margin:18px 0 0}
+    .challenge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .challenge{min-width:0;min-height:190px;padding:26px;background:var(--white);border:1px solid var(--line)}
+    .number{color:var(--gold);font-size:10px;letter-spacing:.1em}
+    .challenge h3{margin:30px 0 9px;font-size:17px;letter-spacing:-.035em}
+    .challenge p,.service-row p,.fit-card p,.step p{margin:0;color:var(--muted);font-size:12px;line-height:1.85}
+    .services{background:#f1efe9}
+    .service-list{border-top:1px solid #d9d5ca}
+    .service-row{display:grid;grid-template-columns:58px minmax(180px,.85fr) minmax(0,1.15fr);gap:24px;padding:30px 0;border-bottom:1px solid #d9d5ca;align-items:start}
+    .service-no{color:var(--gold);font-size:10px}
+    .service-row h3{margin:0;font-size:21px;line-height:1.25;letter-spacing:-.045em}
+    .service-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+    .tag{padding:6px 9px;border:1px solid #d9d5ca;color:#5d5c55;font-size:9px}
+    .fit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .fit-card{display:flex;gap:16px;min-width:0;padding:24px;background:#fff;border:1px solid var(--line)}
+    .fit-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #e6dfd0;border-radius:50%;color:var(--gold);font-size:15px}
+    .fit-card h3{margin:2px 0 8px;font-size:15px}
+    .process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+    .step{min-width:0;padding-top:18px;border-top:1px solid var(--gold)}
+    .step span{color:var(--gold);font-size:10px;letter-spacing:.14em}
+    .step h3{margin:24px 0 9px;font-size:19px;letter-spacing:-.04em}
+    .about{background:#20201c;color:#fff}
+    .about-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(42px,8vw,100px);align-items:start}
+    .about .eyebrow{color:#c7ad78}
+    .about h2{margin-top:20px}
+    .about-copy{color:#c7c6bf;font-size:13px;line-height:2}
+    .about-copy p{margin:0 0 17px}
+    .about-signoff{margin-top:27px;color:#fff}
+    .system-note{display:flex;gap:14px;margin-top:30px;padding-top:22px;border-top:1px solid #414039;color:#c7c6bf;font-size:11px;line-height:1.8}
+    .system-note b{color:#d6c094}
+    .final-cta{padding:clamp(76px,9vw,110px) 0;background:var(--gold-light)}
+    .final-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:40px}
+    .final-cta h2{max-width:720px;margin-top:18px}
+    .final-cta p{max-width:560px;margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.9}
+    footer{padding:28px 0;background:#171714;color:#c7c6bf}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .footer-brand{color:#fff;font-size:20px;font-weight:700;letter-spacing:-.08em}
+    .footer-meta{font-size:10px;line-height:1.8}
+    .footer-meta a{color:#fff;text-decoration:none}
+    a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+    @media(max-width:900px){
+      .intro-grid{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:42px}
+      .service-row{grid-template-columns:42px minmax(160px,.9fr) minmax(0,1.1fr);gap:16px}
+      .process{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+    }
+    @media(max-width:680px){
+      .topbar-inner{min-height:66px}
+      .brand{font-size:22px}
+      .top-note{max-width:190px;font-size:9px;line-height:1.5}
+      .hero{padding:78px 0 68px}
+      h1{font-size:clamp(43px,10.8vw,62px);line-height:1.02}
+      .hero-copy{font-size:14px}
+      .hero-note{margin-top:42px}
+      .intro{padding:16px 0 78px}
+      .intro-grid{grid-template-columns:minmax(0,1fr);gap:38px;max-width:540px}
+      .video-frame{width:min(78vw,340px)}
+      .intro-copy{text-align:center;margin-inline:auto}
+      .intro-copy .section-index{margin-bottom:14px}
+      .intro-copy h2,.section-title,.about h2,.final-cta h2{font-size:clamp(34px,8.8vw,48px)}
+      .intro-copy p{font-size:13px}
+      .section{padding:76px 0}
+      .section-head{margin-bottom:34px}
+      .section-intro{font-size:13px}
+      .challenge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .challenge{min-height:0;padding:20px}
+      .challenge h3{margin-top:22px;font-size:15px}
+      .service-row{grid-template-columns:32px minmax(0,1fr);gap:12px;padding:24px 0}
+      .service-row h3{font-size:18px}
+      .service-detail{grid-column:2}
+      .fit-grid{grid-template-columns:minmax(0,1fr)}
+      .about-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+      .final-cta-inner{display:block}
+      .final-cta .button{margin-top:25px}
+      .footer-inner{align-items:flex-start;flex-direction:column;gap:12px}
+    }
+    @media(max-width:420px){
+      :root{--gutter:17px}
+      .top-note{max-width:155px}
+      .hero{padding-top:68px}
+      h1{font-size:clamp(39px,11.2vw,48px);letter-spacing:-.075em}
+      .actions{flex-direction:column;align-items:stretch}
+      .actions .button{width:100%}
+      .hero-note{font-size:11px}
+      .video-frame{width:min(82vw,320px)}
+      .video-caption{font-size:8px;gap:8px}
+      .challenge-grid{grid-template-columns:minmax(0,1fr)}
+      .challenge{padding:21px}
+      .process{grid-template-columns:minmax(0,1fr);gap:25px}
+      .fit-card{padding:20px}
+      .button{min-height:50px;padding-inline:18px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important}
+    }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="https://lerin.dev/" aria-label="Lerin home">LERIN<span>.</span></a>
+    <div class="top-note">Business Operations &amp; Systems Support</div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-content">
+      <div class="eyebrow">Practical support for growing businesses</div>
+      <h1>Running a business is demanding. <em>Managing everything shouldn't be.</em></h1>
+      <p class="hero-copy">I help growing businesses organise their operations, manage business opportunities and put better systems behind the work — so important things keep moving while you focus on running the business.</p>
+      <div class="actions">
+        <a class="button" href="https://calendly.com/work-lerin/30min">Let's talk <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" href="#services">Explore how I can help <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-note"><strong>A practical extra pair of hands.</strong> From prospect research and customer follow-ups to operational coordination and business systems, I help bring structure to the work happening behind your business.</div>
+    </div>
+  </section>
 
+  <section class="intro" aria-label="Introduction">
+    <div class="wrap intro-grid">
+      <div class="intro-media">
+        <div class="video-frame">
+          <!-- Place your portrait image at /assets/lerin.webp -->
+          <img class="intro-webp" src="lerin.webp" alt="Portrait of Lerin" loading="lazy" decoding="async">
+        </div>
+        <div class="video-caption"><span>Introducing Lerin</span></div>
+      </div>
+      <div class="intro-copy">
+        <div class="section-index">A little introduction</div>
+        <h2>Good business support starts with understanding how your business works.</h2>
+        <p>I’m Lerin. I support growing businesses with the practical work behind the scenes — from managing opportunities and customer communication to organising operations and improving the systems that keep everything moving.</p>
+        <p>Take a moment to get to know me, how I approach the work, and the kind of support I can bring to your business.</p>
+        <a class="text-link" href="https://calendly.com/work-lerin/30min">Let's talk about your business <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-index">01 / The reality</div>
+        <h2 class="section-title">There's a lot happening behind the work your customers see.</h2>
+        <p class="section-intro">Every enquiry, opportunity and customer relationship creates work behind the scenes. When that work isn't organised, it can take time away from the things that move the business forward.</p>
+      </div>
+      <div class="challenge-grid">
+        <article class="challenge"><div class="number">01</div><h3>Enquiries need attention</h3><p>New requests arrive through different channels, and keeping track of every conversation takes time.</p></article>
+        <article class="challenge"><div class="number">02</div><h3>Opportunities need follow-up</h3><p>Prospects need timely responses, quotations need tracking and potential customers need a clear next step.</p></article>
+        <article class="challenge"><div class="number">03</div><h3>Information gets scattered</h3><p>Customer details, conversations and important updates can end up across inboxes, spreadsheets and apps.</p></article>
+        <article class="challenge"><div class="number">04</div><h3>Administration keeps growing</h3><p>Records, documents, coordination and routine tasks can quietly become a second job.</p></article>
+        <article class="challenge"><div class="number">05</div><h3>Processes rely on memory</h3><p>Without a consistent workflow, important steps can be delayed or overlooked.</p></article>
+        <article class="challenge"><div class="number">06</div><h3>Systems need attention</h3><p>Tools only help when they reflect how the business actually works and are maintained properly.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-index">02 / How I can help</div>
+        <h2 class="section-title">Practical support for the work that keeps business moving.</h2>
+        <p class="section-intro">The support starts with understanding how your business operates. From there, we can identify what needs organising, improving or taking off your plate.</p>
+      </div>
+      <div class="service-list">
+        <article class="service-row"><div class="service-no">01 /</div><h3>Business Development Support</h3><div class="service-detail"><p>Research potential customers and opportunities, and help you build a more organised foundation for business development.</p><div class="service-tags"><span class="tag">Prospect research</span><span class="tag">Lead generation</span><span class="tag">Lead qualification</span><span class="tag">Business research</span></div></div></article>
+        <article class="service-row"><div class="service-no">02 /</div><h3>Sales Administration</h3><div class="service-detail"><p>Keep sales information organised and make it easier to see what needs attention, who needs a follow-up and where opportunities stand.</p><div class="service-tags"><span class="tag">CRM management</span><span class="tag">Pipeline organisation</span><span class="tag">Follow-up coordination</span><span class="tag">Proposal tracking</span></div></div></article>
+        <article class="service-row"><div class="service-no">03 /</div><h3>Business Operations</h3><div class="service-detail"><p>Provide practical support with customer communication, administration and the everyday coordination that helps work move forward.</p><div class="service-tags"><span class="tag">Customer communication</span><span class="tag">Client onboarding</span><span class="tag">Admin coordination</span><span class="tag">Records management</span></div></div></article>
+        <article class="service-row"><div class="service-no">04 /</div><h3>Business Systems</h3><div class="service-detail"><p>Review the way work gets done and help configure useful systems and workflows around your actual business processes.</p><div class="service-tags"><span class="tag">Zoho implementation</span><span class="tag">Process mapping</span><span class="tag">Workflow improvement</span><span class="tag">Reporting</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-index">03 / Who I support</div>
+        <h2 class="section-title">For businesses with plenty happening behind the scenes.</h2>
+        <p class="section-intro">I’m particularly interested in supporting growing service businesses where customer relationships, sales activity and day-to-day coordination need consistent attention.</p>
+      </div>
+      <div class="fit-grid">
+        <article class="fit-card"><div class="fit-icon" aria-hidden="true">↗</div><div><h3>Recruitment agencies</h3><p>Client and candidate records, prospect research, sales pipelines and follow-up coordination.</p></div></article>
+        <article class="fit-card"><div class="fit-icon" aria-hidden="true">✳</div><div><h3>Marketing &amp; creative agencies</h3><p>New business research, enquiry tracking, proposal administration and client coordination.</p></div></article>
+        <article class="fit-card"><div class="fit-icon" aria-hidden="true">⌂</div><div><h3>Property maintenance &amp; contractors</h3><p>Enquiry records, quotation tracking, customer updates and operational coordination.</p></div></article>
+        <article class="fit-card"><div class="fit-icon" aria-hidden="true">◎</div><div><h3>Consultancies &amp; professional services</h3><p>Client onboarding, relationship management, documentation and business systems.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-index">04 / How we work</div>
+        <h2 class="section-title">Understand first. Improve what matters.</h2>
+        <p class="section-intro">No unnecessary tools or complicated processes. The aim is to understand what your business needs and provide support that makes a practical difference.</p>
+      </div>
+      <div class="process">
+        <article class="step"><span>STEP 01</span><h3>Understand</h3><p>We discuss your business, how work currently gets done and where you need support.</p></article>
+        <article class="step"><span>STEP 02</span><h3>Identify</h3><p>We pinpoint the tasks, processes or systems that need attention and agree on priorities.</p></article>
+        <article class="step"><span>STEP 03</span><h3>Organise</h3><p>I help put the agreed processes, records and systems in place.</p></article>
+        <article class="step"><span>STEP 04</span><h3>Support</h3><p>Where ongoing help is useful, I provide consistent support and keep work moving.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap final-cta-inner">
+      <div><div class="eyebrow">Let's talk</div><h2>You don't have to manage every part of your business alone.</h2><p>If there's work that needs better organisation, consistent attention or an extra pair of hands, let's talk about what would help.</p></div>
+      <a class="button" href="https://calendly.com/work-lerin/30min">Start a conversation <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">LERIN.</div>
+    <div class="footer-meta">Business Operations &amp; Systems Support<br><a href="mailto:work@lerin.dev">work@lerin.dev</a></div>
+    <div class="footer-meta">© 2026 Lerin. All rights reserved.<br><a href="https://lerin.dev/">Back to portfolio ↑</a></div>
+  </div>
+</footer>
+<script>
+  // Discourage casual saving of the public WebP asset. This is not DRM:
+  // anyone with browser access can still retrieve a publicly served file.
+  document.querySelectorAll('.intro-webp').forEach((image) => {
+    image.addEventListener('contextmenu', (event) => event.preventDefault());
+    image.addEventListener('dragstart', (event) => event.preventDefault());
+  });
+</script>
+</body>
+</html>
