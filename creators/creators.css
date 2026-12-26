@@ -59,3 +59,27 @@
 .button-outline:hover{background:var(--gold-light);color:#111}
 .custom-service-details small{display:block;margin-top:12px;color:#92928b;font-size:9px;line-height:1.6}
 @media(max-width:720px){.custom-service{grid-template-columns:1fr;gap:25px;padding:25px 21px;margin-top:38px}.custom-service-details{border-left:0;border-top:1px solid #393939;padding:22px 0 0}.custom-service-copy h3{font-size:29px}.custom-service-details .button{width:100%;justify-content:center}}
+
+/* Revised three-option pricing */
+.pricing-layout-new{grid-template-columns:.72fr 1.28fr;gap:7%}
+.pricing-options{display:grid;gap:16px}
+.offer-card{border:1px solid #deded9;padding:25px 27px;background:#fff}
+.offer-featured{border-color:#b99a5a;box-shadow:0 14px 40px #0000000b}
+.offer-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.offer-badge{font-size:8px;font-weight:700;letter-spacing:.12em;color:#8d713d;background:#f3f0e8;padding:6px 9px}
+.offer-card h3{font-size:21px;letter-spacing:-.035em;margin:13px 0 5px}
+.offer-description{color:#777;font-size:11px;line-height:1.7;margin:0;max-width:520px}
+.offer-price{font-size:34px;font-weight:650;letter-spacing:-.06em;margin:15px 0 10px}
+.offer-price span{font-size:11px;font-weight:500;letter-spacing:0;color:#777}
+.offer-card ul{margin:12px 0 20px;grid-template-columns:1fr 1fr}
+.offer-card .button{margin-top:0}
+.offer-compact{padding:21px 27px}
+.campaign-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.campaign-heading h3{margin-top:9px}
+.campaign-heading .offer-price{white-space:nowrap;margin:0;font-size:29px}
+.offer-compact ul{grid-template-columns:repeat(3,1fr);margin:15px 0}
+.offer-text-link{display:inline-block;color:#171717;font-size:11px;font-weight:700}
+.offer-text-link span{color:#a1844a;margin-left:7px}
+.pricing-copy .commitment{background:#f3f0e8;border-left:2px solid var(--gold);padding:14px 16px;color:#333;font-weight:600}
+@media(max-width:1000px){.pricing-layout-new{gap:5%}}
+@media(max-width:720px){.pricing-layout-new{grid-template-columns:1fr}.offer-card{padding:22px 19px}.offer-card ul{grid-template-columns:1fr}.campaign-heading{align-items:flex-start;flex-direction:column;gap:8px}.campaign-heading .offer-price{font-size:29px}.offer-compact ul{grid-template-columns:1fr}}
