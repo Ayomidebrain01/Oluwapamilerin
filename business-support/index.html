@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="Practical business operations, sales administration and systems support for growing businesses.">
+  <meta name="description" content="Remote business operations, sales administration and systems support for growing service businesses.">
   <title>Business Operations &amp; Systems Support | Lerin</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
@@ -103,10 +103,37 @@
     .footer-meta{font-size:10px;line-height:1.8}
     .footer-meta a{color:#fff;text-decoration:none}
     a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+    .case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .case-card{overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+    .case-image{width:100%;height:clamp(210px,25vw,300px);object-fit:cover;background:#e9e5dc}
+    .case-card-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:28px 30px 30px}
+    .case-type{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .case-card h3{margin:16px 0 12px;font-size:clamp(23px,2.5vw,31px);font-weight:500;letter-spacing:-.055em}
+    .case-card p{max-width:440px;margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+    .case-card .text-link{margin-top:auto;padding-top:25px;cursor:pointer;background:none;border:0;border-bottom:1px solid var(--gold);font:600 12px "DM Sans",sans-serif}
+    .case-card .text-link:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+    .case-disclaimer{margin:18px 0 0;color:var(--muted);font-size:11px;line-height:1.8}
+    .modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(17,17,15,.72)}
+    .modal[aria-hidden="false"]{display:flex}
+    .modal-panel{position:relative;width:min(760px,100%);max-height:min(86vh,900px);overflow:auto;background:var(--paper);padding:clamp(26px,5vw,48px);box-shadow:0 24px 90px rgba(0,0,0,.28)}
+    .modal-close{position:absolute;top:18px;right:18px;width:40px;height:40px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
+    .modal-panel h2{max-width:590px;margin:18px 44px 14px 0;font-size:clamp(30px,5vw,48px);font-weight:500;line-height:1.04;letter-spacing:-.07em}
+    .modal-lead{max-width:620px;color:var(--muted);font-size:13px;line-height:1.9}
+    .modal-columns{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+    .modal-columns h3{margin:0 0 14px;font-size:15px}
+    .modal-columns ul{margin:0;padding-left:18px;color:var(--muted);font-size:12px;line-height:2}
+    .modal-outcome{margin-top:28px;padding:20px;background:var(--gold-light);color:#4f493d;font-size:12px;line-height:1.9}
+    .modal-foot{margin-top:22px;color:var(--muted);font-size:10px;line-height:1.8}
+    .remote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .remote-card{padding:24px;border:1px solid #414039;background:#252520}
+    .remote-card span{color:#c7ad78;font-size:10px;letter-spacing:.15em}
+    .remote-card h3{margin:20px 0 9px;font-size:18px}
+    .remote-card p{margin:0;color:#c7c6bf;font-size:12px;line-height:1.9}
     @media(max-width:900px){
       .intro-grid{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:42px}
       .service-row{grid-template-columns:42px minmax(160px,.9fr) minmax(0,1.1fr);gap:16px}
       .process{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+      .remote-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
     @media(max-width:680px){
       .topbar-inner{min-height:66px}
@@ -133,6 +160,9 @@
       .service-row h3{font-size:18px}
       .service-detail{grid-column:2}
       .fit-grid{grid-template-columns:minmax(0,1fr)}
+      .case-grid{grid-template-columns:minmax(0,1fr)}
+      .modal-columns{grid-template-columns:minmax(0,1fr);gap:20px}
+      .remote-grid{grid-template-columns:minmax(0,1fr)}
       .about-grid{grid-template-columns:minmax(0,1fr);gap:28px}
       .final-cta-inner{display:block}
       .final-cta .button{margin-top:25px}
@@ -158,26 +188,87 @@
       html{scroll-behavior:auto}
       *,*::before,*::after{transition:none!important}
     }
+
+    /* Responsive refinements: fluid sizing, safe wrapping and touch-friendly controls */
+    html,body{width:100%;max-width:100%;overflow-x:clip}
+    body{font-size:16px}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a,button{touch-action:manipulation}
+    .wrap{min-width:0}
+    .hero-content,.intro-copy,.section-head,.about-copy,.final-cta-inner{min-width:0}
+    h1,.intro-copy h2,.section-title,.about h2,.final-cta h2,.case-card h3,.modal-panel h2{overflow-wrap:anywhere}
+    .button{min-height:48px;max-width:100%;white-space:normal;text-align:center;line-height:1.4}
+    .case-card-content,.challenge,.fit-card,.remote-card,.service-row,.step{min-width:0}
+    .case-image{aspect-ratio:16/9;height:auto;object-fit:cover}
+    .final-cta-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;flex:0 0 auto}
+    .modal{overscroll-behavior:contain}
+    .modal-panel{overscroll-behavior:contain;width:min(760px,100%);}
+    @media(max-width:900px){
+      .intro-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:34px}
+      .service-row{grid-template-columns:38px minmax(0,.85fr) minmax(0,1.15fr)}
+      .final-cta-inner{align-items:flex-start}
+      .final-cta-actions{justify-content:flex-start;flex-direction:column;align-items:stretch;min-width:210px}
+    }
+    @media(max-width:680px){
+      .wrap{width:calc(100% - 36px)}
+      .topbar-inner{gap:12px}
+      .top-note{max-width:58%;font-size:9px}
+      .hero{padding:64px 0 58px}
+      h1{font-size:clamp(40px,10vw,60px);letter-spacing:-.075em}
+      .actions{gap:10px}
+      .actions .button{width:100%}
+      .intro-grid{grid-template-columns:minmax(0,1fr);gap:42px}
+      .intro-media{order:0}
+      .intro-copy{order:1}
+      .video-frame{width:min(76vw,330px)}
+      .challenge-grid,.fit-grid,.case-grid,.remote-grid{grid-template-columns:minmax(0,1fr)}
+      .service-row{grid-template-columns:30px minmax(0,1fr);gap:10px}
+      .service-detail{grid-column:2}
+      .process{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+      .case-card-content{padding:23px 22px 25px}
+      .case-card h3{font-size:clamp(23px,6vw,30px)}
+      .modal{padding:10px;align-items:flex-end}
+      .modal-panel{max-height:92dvh;padding:26px 21px calc(24px + env(safe-area-inset-bottom));}
+      .modal-close{position:sticky;float:right;top:0;margin:-8px -5px 8px 12px}
+      .modal-panel h2{clear:both;margin-right:0;font-size:clamp(30px,8vw,42px)}
+      .modal-columns{grid-template-columns:minmax(0,1fr)}
+      .final-cta-inner{display:flex;flex-direction:column;align-items:stretch;gap:26px}
+      .final-cta-actions{width:100%;min-width:0;flex-direction:column;align-items:stretch}
+      .final-cta-actions .button{width:100%}
+      .footer-inner{gap:16px}
+      .footer-meta{overflow-wrap:anywhere}
+    }
+    @media(max-width:380px){
+      .wrap{width:calc(100% - 30px)}
+      .top-note{max-width:54%;font-size:8px}
+      h1{font-size:39px}
+      .process{grid-template-columns:minmax(0,1fr)}
+      .case-card-content{padding:20px 18px 22px}
+      .tag{font-size:8px}
+    }
+    @media(hover:none){.button:hover{background:var(--ink);border-color:var(--ink)}.button-outline:hover{background:transparent;color:var(--ink)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="brand" href="https://lerin.dev/" aria-label="Lerin home">LERIN<span>.</span></a>
-    <div class="top-note">Business Operations &amp; Systems Support</div>
+    <div class="top-note">Remote Business Operations &amp; Systems Support</div>
   </div>
 </header>
 <main>
   <section class="hero">
     <div class="wrap hero-content">
-      <div class="eyebrow">Practical support for growing businesses</div>
+      <div class="eyebrow">Remote support for growing businesses</div>
       <h1>Running a business is demanding. <em>Managing everything shouldn't be.</em></h1>
-      <p class="hero-copy">I help growing businesses organise their operations, manage business opportunities and put better systems behind the work — so important things keep moving while you focus on running the business.</p>
+      <p class="hero-copy">I help growing businesses organise the work behind the scenes — from customer enquiries and sales administration to day-to-day operations and business systems — so important things keep moving.</p>
       <div class="actions">
-        <a class="button" href="https://calendly.com/work-lerin/30min">Let's talk <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://calendly.com/work-lerin/30min">Book an introductory call <span aria-hidden="true">↗</span></a>
         <a class="button button-outline" href="#services">Explore how I can help <span aria-hidden="true">↓</span></a>
+        <a class="button button-outline" href="mailto:work@lerin.dev?subject=Business%20Operations%20Support%20Enquiry">Send me an email <span aria-hidden="true">✉</span></a>
       </div>
-      <div class="hero-note"><strong>A practical extra pair of hands.</strong> From prospect research and customer follow-ups to operational coordination and business systems, I help bring structure to the work happening behind your business.</div>
+      <div class="hero-note"><strong>Practical, hands-on support.</strong> I work remotely with business owners and small teams to bring structure to customer management, business development and the processes that keep work moving.</div>
     </div>
   </section>
 
@@ -186,16 +277,17 @@
       <div class="intro-media">
         <div class="video-frame">
           <!-- Place your portrait image at /assets/lerin.webp -->
-          <img class="intro-webp" src="lerin.webp" alt="Portrait of Lerin" loading="lazy" decoding="async">
+          <img class="intro-webp" src="/assets/lerin.webp" alt="Portrait of Lerin" loading="lazy" decoding="async">
         </div>
         <div class="video-caption"><span>Introducing Lerin</span></div>
       </div>
       <div class="intro-copy">
         <div class="section-index">A little introduction</div>
-        <h2>Good business support starts with understanding how your business works.</h2>
-        <p>I’m Lerin. I support growing businesses with the practical work behind the scenes — from managing opportunities and customer communication to organising operations and improving the systems that keep everything moving.</p>
-        <p>Take a moment to get to know me, how I approach the work, and the kind of support I can bring to your business.</p>
-        <a class="text-link" href="https://calendly.com/work-lerin/30min">Let's talk about your business <span aria-hidden="true">↗</span></a>
+        <h2>I’m Lerin — I help businesses bring structure to the work behind the scenes.</h2>
+        <p>I work directly with founders and small teams to organise business operations, support business development and sales administration, and improve the systems they rely on to manage customers and opportunities.</p>
+        <p>My background brings together business development, digital operations and website development. I’m interested not just in the tools a business uses, but in the processes behind them: how enquiries are handled, how leads are followed up, how customers are supported and how everyday work gets coordinated.</p>
+        <p>I take a practical, hands-on approach. I first learn how your business works, then help organise the tasks and processes that need more structure, attention or consistency. Where a system or automation can genuinely help, I can configure it around the way your team works.</p>
+        <a class="text-link" href="https://calendly.com/work-lerin/30min">Book an introductory audit call <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -234,19 +326,34 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="examples">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-index">03 / Who I support</div>
-        <h2 class="section-title">For businesses with plenty happening behind the scenes.</h2>
-        <p class="section-intro">I’m particularly interested in supporting growing service businesses where customer relationships, sales activity and day-to-day coordination need consistent attention.</p>
+        <div class="section-index">03 / Practical examples</div>
+        <h2 class="section-title">Different businesses. Similar need for better operations.</h2>
+        <p class="section-intro">The details change from one industry to another, but the underlying work is familiar: keeping customer information organised, making sure tasks move forward and giving management a clearer view of what's happening.</p>
       </div>
-      <div class="fit-grid">
-        <article class="fit-card"><div class="fit-icon" aria-hidden="true">↗</div><div><h3>Recruitment agencies</h3><p>Client and candidate records, prospect research, sales pipelines and follow-up coordination.</p></div></article>
-        <article class="fit-card"><div class="fit-icon" aria-hidden="true">✳</div><div><h3>Marketing &amp; creative agencies</h3><p>New business research, enquiry tracking, proposal administration and client coordination.</p></div></article>
-        <article class="fit-card"><div class="fit-icon" aria-hidden="true">⌂</div><div><h3>Property maintenance &amp; contractors</h3><p>Enquiry records, quotation tracking, customer updates and operational coordination.</p></div></article>
-        <article class="fit-card"><div class="fit-icon" aria-hidden="true">◎</div><div><h3>Consultancies &amp; professional services</h3><p>Client onboarding, relationship management, documentation and business systems.</p></div></article>
+      <div class="case-grid">
+        <article class="case-card">
+          <img class="case-image" src="case1.webp" alt="Commercial cleaning team working in a modern office" loading="lazy">
+          <div class="case-card-content">
+            <div class="case-type">Illustrative case study · Cleaning services</div>
+            <h3>Commercial cleaning firm</h3>
+            <p>Bringing structure to client enquiries, cleaning schedules, team coordination, service records and routine client communication.</p>
+            <button class="text-link" type="button" data-modal="cleaning">Explore the challenges &amp; solution <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+        <article class="case-card">
+          <img class="case-image" src="case2.webp" alt="Modern residential apartment building managed by a property team" loading="lazy">
+          <div class="case-card-content">
+            <div class="case-type">Illustrative case study · Property services</div>
+            <h3>Property management company</h3>
+            <p>Organising property records, maintenance requests, contractor coordination, tenant communication and operational reporting.</p>
+            <button class="text-link" type="button" data-modal="property">Explore the challenges &amp; solution <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
       </div>
+      <p class="case-disclaimer">These are illustrative scenarios created to show how I approach operational challenges. They are not presented as completed client projects or testimonials.</p>
     </div>
   </section>
 
@@ -266,13 +373,51 @@
     </div>
   </section>
 
+<section class="section about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div><div class="eyebrow">Remote, hands-on support</div><h2>Work gets done. Even when we're not in the same room.</h2></div>
+        <div class="about-copy">
+          <p>I work remotely with business owners and small teams, becoming an organised extra pair of hands for the operational work that needs consistent attention.</p>
+          <p>We agree on responsibilities, communication channels, working hours and the information I need access to. I work within your existing tools where they make sense, and recommend changes only when they solve a real problem.</p>
+          <p>Depending on the work, I can maintain records, coordinate follow-ups, organise workflows, configure business applications and prepare regular reports. Your team remains responsible for on-site activity, professional decisions and approvals that require someone physically present.</p>
+          <div class="about-signoff">Practical support, clear responsibilities and systems that fit the way you work.</div>
+          <div class="system-note"><span aria-hidden="true">✳</span><span><b>Technology should support the process.</b><br>I can work with tools such as Zoho, Google Workspace and other suitable platforms. The right setup depends on your business, existing systems and requirements.</span></div>
+        </div>
+      </div>
+      <div class="remote-grid" style="margin-top:54px">
+        <article class="remote-card"><span>01 / COORDINATE</span><h3>Keep information moving</h3><p>Maintain customer records, track requests and follow up on agreed actions.</p></article>
+        <article class="remote-card"><span>02 / ORGANISE</span><h3>Bring structure to the work</h3><p>Document processes, organise shared information and make responsibilities clearer.</p></article>
+        <article class="remote-card"><span>03 / IMPROVE</span><h3>Make systems more useful</h3><p>Configure tools, connect workflows and create reporting that helps management see what needs attention.</p></article>
+      </div>
+    </div>
+  </section>
+
   <section class="final-cta">
     <div class="wrap final-cta-inner">
       <div><div class="eyebrow">Let's talk</div><h2>You don't have to manage every part of your business alone.</h2><p>If there's work that needs better organisation, consistent attention or an extra pair of hands, let's talk about what would help.</p></div>
-      <a class="button" href="https://calendly.com/work-lerin/30min">Start a conversation <span aria-hidden="true">↗</span></a>
+      <div class="final-cta-actions">
+        <a class="button" href="https://calendly.com/work-lerin/30min">Book an introductory call <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" href="mailto:work@lerin.dev?subject=Business%20Operations%20Support%20Enquiry">Send me an email <span aria-hidden="true">✉</span></a>
+      </div>
     </div>
   </section>
 </main>
+<div class="modal" id="case-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-panel" role="document">
+    <button class="modal-close" type="button" aria-label="Close case study">×</button>
+    <div class="section-index" id="modal-kicker">Illustrative case study</div>
+    <h2 id="modal-title"></h2>
+    <p class="modal-lead" id="modal-lead"></p>
+    <div class="modal-columns">
+      <div><h3>Challenges to address</h3><ul id="modal-challenges"></ul></div>
+      <div><h3>Possible solution</h3><ul id="modal-solutions"></ul></div>
+    </div>
+    <div class="modal-outcome" id="modal-outcome"></div>
+    <p class="modal-foot">Illustrative scenario only. The actual scope, software and workflow would be determined after reviewing the business's current processes.</p>
+    <a class="text-link" href="https://calendly.com/work-lerin/30min">Discuss your operations <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
 <footer>
   <div class="wrap footer-inner">
     <div class="footer-brand">LERIN.</div>
@@ -281,11 +426,80 @@
   </div>
 </footer>
 <script>
-  // Discourage casual saving of the public WebP asset. This is not DRM:
-  // anyone with browser access can still retrieve a publicly served file.
+  // Discourage casual saving of the public portrait asset. This is not DRM.
   document.querySelectorAll('.intro-webp').forEach((image) => {
     image.addEventListener('contextmenu', (event) => event.preventDefault());
     image.addEventListener('dragstart', (event) => event.preventDefault());
+  });
+
+  const caseStudies = {
+    cleaning: {
+      kicker: 'Illustrative case study · Cleaning services',
+      title: 'Commercial cleaning firm',
+      lead: 'A growing cleaning company manages recurring contracts across several client sites. The owner needs a clearer view of schedules, staff assignments, client requests and service delivery without relying on scattered messages and spreadsheets.',
+      challenges: [
+        'Client enquiries, site details and contract information are stored in different places.',
+        'Cleaning schedules and staff assignments are difficult to keep updated.',
+        'Client requests, missed visits and follow-up actions can get overlooked.',
+        'Management has limited visibility into service activity and recurring issues.'
+      ],
+      solutions: [
+        'Create a central record for clients, sites, service agreements and key contacts.',
+        'Organise recurring schedules, task ownership and service status tracking.',
+        'Introduce simple mobile forms for visit updates, issues and completion notes.',
+        'Set up follow-up reminders and clear operational reporting for management.'
+      ],
+      outcome: '<strong>What improves:</strong> more organised service schedules, better coordination between the office and cleaning teams, and clearer visibility into client service delivery.'
+    },
+    property: {
+      kicker: 'Illustrative case study · Property services',
+      title: 'Property management company',
+      lead: 'A property management business oversees multiple buildings and tenants while coordinating maintenance requests, contractors, inspections and regular communication. The team needs a reliable way to see what has been reported, assigned and resolved.',
+      challenges: [
+        'Property, landlord and tenant records are spread across emails and spreadsheets.',
+        'Maintenance requests are difficult to prioritise and track through to resolution.',
+        'Contractor updates, quotes and completion details are not consistently recorded.',
+        'Managers lack a simple overview of open issues, response times and recurring problems.'
+      ],
+      solutions: [
+        'Organise property, owner, tenant and contractor information in a shared system.',
+        'Create a consistent process for logging, assigning and tracking maintenance requests.',
+        'Use standard update forms and follow-up tasks to keep request records current.',
+        'Build simple reports showing open requests, status, ageing and completed work.'
+      ],
+      outcome: '<strong>What improves:</strong> better visibility across properties and maintenance requests, more consistent contractor coordination, and clearer communication with tenants and owners.'
+    }
+  };
+
+  const modal = document.getElementById('case-modal');
+  const closeButton = modal.querySelector('.modal-close');
+  let previousFocus = null;
+  function openCaseStudy(key, trigger) {
+    const item = caseStudies[key];
+    if (!item) return;
+    previousFocus = trigger;
+    document.getElementById('modal-kicker').textContent = item.kicker;
+    document.getElementById('modal-title').textContent = item.title;
+    document.getElementById('modal-lead').textContent = item.lead;
+    document.getElementById('modal-challenges').innerHTML = item.challenges.map(x => `<li>${x}</li>`).join('');
+    document.getElementById('modal-solutions').innerHTML = item.solutions.map(x => `<li>${x}</li>`).join('');
+    document.getElementById('modal-outcome').innerHTML = item.outcome;
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    closeButton.focus();
+  }
+  function closeCaseStudy() {
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (previousFocus) previousFocus.focus();
+  }
+  document.querySelectorAll('[data-modal]').forEach(button => {
+    button.addEventListener('click', () => openCaseStudy(button.dataset.modal, button));
+  });
+  closeButton.addEventListener('click', closeCaseStudy);
+  modal.addEventListener('click', event => { if (event.target === modal) closeCaseStudy(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') closeCaseStudy();
   });
 </script>
 </body>
